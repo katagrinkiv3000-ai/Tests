@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MedTests • Piggy Edition</title>
+  <title>MedTests • 🐷</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="questions.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,55 +13,55 @@
       --bg: #fff3f7;
       --card: #ffffff;
       --tile: #ffe3ed;
-      --text: #2b1420;
-      --muted: #8b5d73;
+      --text: #2c1420;
+      --muted: #8c5c73;
       --brand: #ec4899;
-      --brand-s: rgba(236, 72, 153, 0.14);
-      --brand-shd: rgba(236, 72, 153, 0.25);
-      --accent: #f472b6;
+      --brand-s: rgba(236, 72, 153, 0.15);
+      --brand-shd: rgba(236, 72, 153, 0.28);
+      --cyan: #f472b6;
       --ok: #10b981;
       --ok-s: rgba(16, 185, 129, 0.14);
       --err: #e11d48;
       --err-s: rgba(225, 29, 72, 0.14);
       --star: #ec4899;
-      --brd: rgba(236, 72, 153, 0.14);
-      --shd: 0 4px 16px rgba(236, 72, 153, 0.08);
-    }
-    body.white {
-      --bg: #ffffff;
-      --card: #ffffff;
-      --tile: #fff0f5;
-      --text: #1e151a;
-      --muted: #7a5c6b;
-      --brand: #db2777;
-      --brand-s: rgba(219, 39, 119, 0.11);
-      --brand-shd: rgba(219, 39, 119, 0.2);
-      --accent: #f472b6;
-      --ok: #059669;
-      --ok-s: rgba(5, 150, 105, 0.12);
-      --err: #dc2626;
-      --err-s: rgba(220, 38, 38, 0.12);
-      --star: #db2777;
-      --brd: rgba(30, 21, 26, 0.09);
-      --shd: 0 4px 14px rgba(30, 21, 26, 0.05);
+      --brd: rgba(236, 72, 153, 0.15);
+      --shd: 0 4px 16px rgba(236, 72, 153, 0.09);
     }
     body.black {
-      --bg: #0b090c;
-      --card: #151015;
-      --tile: #221822;
+      --bg: #09070a;
+      --card: #140e14;
+      --tile: #221622;
       --text: #fff0f6;
-      --muted: #b5899e;
+      --muted: #b8899f;
       --brand: #f472b6;
-      --brand-s: rgba(244, 114, 182, 0.18);
-      --brand-shd: rgba(244, 114, 182, 0.3);
-      --accent: #ec4899;
+      --brand-s: rgba(244, 114, 182, 0.2);
+      --brand-shd: rgba(244, 114, 182, 0.32);
+      --cyan: #ec4899;
       --ok: #34d399;
       --ok-s: rgba(52, 211, 153, 0.16);
       --err: #fb7185;
       --err-s: rgba(251, 113, 133, 0.16);
       --star: #f472b6;
-      --brd: rgba(244, 114, 182, 0.16);
-      --shd: 0 6px 22px rgba(0, 0, 0, 0.5);
+      --brd: rgba(244, 114, 182, 0.18);
+      --shd: 0 6px 22px rgba(0, 0, 0, 0.55);
+    }
+    body.white {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --tile: #fff0f6;
+      --text: #1f141a;
+      --muted: #7d5b6c;
+      --brand: #db2777;
+      --brand-s: rgba(219, 39, 119, 0.12);
+      --brand-shd: rgba(219, 39, 119, 0.22);
+      --cyan: #f472b6;
+      --ok: #059669;
+      --ok-s: rgba(5, 150, 105, 0.13);
+      --err: #dc2626;
+      --err-s: rgba(220, 38, 38, 0.13);
+      --star: #db2777;
+      --brd: rgba(31, 20, 26, 0.09);
+      --shd: 0 4px 14px rgba(31, 20, 26, 0.05);
     }
     * {
       box-sizing: border-box;
@@ -166,7 +166,7 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--brand), var(--accent));
+      background: linear-gradient(135deg, var(--brand), var(--cyan));
       color: #fff;
       font-size: 13px;
       font-weight: 800;
@@ -316,4 +316,297 @@
       border-radius: 14px;
       padding: 11px;
       font-size: 15px;
-      font-weight: 800
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+    }
+    .chip {
+      background: var(--tile);
+      border: none;
+      color: var(--text);
+      padding: 11px 15px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .btn-primary {
+      width: 100%;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 99px;
+      font-size: 15.5px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px var(--brand-shd);
+    }
+    .feed-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      background: var(--card);
+      border: 1px solid var(--brd);
+      box-shadow: var(--shd);
+      border-radius: 99px;
+      padding: 8px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--brd);
+      box-shadow: var(--shd);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .q-badge {
+      background: var(--tile);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .q-text {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+    .star-btn {
+      font-size: 22px;
+      color: var(--muted);
+      padding: 2px 6px;
+    }
+    .star-btn.on {
+      color: var(--star);
+    }
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-item {
+      width: 100%;
+      text-align: left;
+      background: var(--tile);
+      color: var(--text);
+      border: 2px solid transparent;
+      padding: 13px 15px;
+      border-radius: 15px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .opt-item.pick {
+      border-color: var(--brand);
+      background: var(--brand-s);
+      color: var(--brand);
+    }
+    .opt-item.ok {
+      border-color: var(--ok);
+      background: var(--ok-s);
+      color: var(--ok);
+    }
+    .opt-item.err {
+      border-color: var(--err);
+      background: var(--err-s);
+      color: var(--err);
+    }
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .theme-opt {
+      background: var(--tile);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .theme-opt.active {
+      border-color: var(--brand);
+      background: var(--brand-s);
+      color: var(--brand);
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--brd);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 6px 14px;
+      z-index: 50;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 64px;
+    }
+    .nav-btn.active {
+      color: var(--brand);
+    }
+    .nav-ico {
+      font-size: 20px;
+      line-height: 1;
+    }
+    .nav-ava {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--cyan));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-btn.active .nav-ava {
+      box-shadow: 0 0 0 2px var(--brand);
+    }
+    .row-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--brd);
+      font-size: 13.5px;
+    }
+    .row-item:last-child {
+      border-bottom: none;
+    }
+    .hide {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-badge">🐷</div>
+      <span>MedTests</span>
+      <span class="pig-tag">🐽</span>
+    </div>
+    <div class="top-actions">
+      <div class="solved-pill" title="Пройдено завдань">🐖 <span id="topSolved">0</span></div>
+      <button type="button" class="icon-circle" id="themeToggle" title="Змінити тему">🐷</button>
+    </div>
+  </div>
+  <div id="viewHome">
+    <h1>Мої модулі 🐷</h1>
+    <div class="sub-author"><div class="mini-ava" id="authorIni">🐷</div><span id="authorName">Медичний курс • 🐷 Свинячий стиль</span></div>
+    <div class="pill-row">
+      <button type="button" class="action-pill" data-quick="errors">🐽 Помилки (<span id="homeErrCnt">0</span>)</button>
+      <button type="button" class="action-pill" data-quick="starred">★ Обране (<span id="homeStarCnt">0</span>)</button>
+    </div>
+    <div id="modulesList"></div>
+  </div>
+  <div id="viewModule" class="hide">
+    <button type="button" class="action-pill" style="margin-bottom:14px" id="backToHome">← Усі модулі</button>
+    <h1 id="modTitle">Фізика • Модуль 1</h1>
+    <div class="sub-author"><span id="modCountLbl">16 питань • Перемішуються питання й варіанти</span></div>
+    <div class="pill-row">
+      <button type="button" class="action-pill active" data-pool="all">Усі підряд</button>
+      <button type="button" class="action-pill" data-pool="errors">🐽 Помилки</button>
+      <button type="button" class="action-pill" data-pool="starred">★ Обране</button>
+    </div>
+    <div class="tiles-grid">
+      <div class="tile-card selected tap" data-mode="learn">
+        <div class="tile-ico">🐷</div>
+        <div class="tile-title">Навчання</div>
+        <div class="tile-sub">Відповідь одразу</div>
+      </div>
+      <div class="tile-card tap" data-mode="exam">
+        <div class="tile-ico">🐽</div>
+        <div class="tile-title">Контроль</div>
+        <div class="tile-sub">Оцінка в кінці</div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="sec-lbl">Кількість питань 🐖</div>
+      <div class="cnt-row">
+        <input type="number" id="cntInput" class="cnt-inp" min="1" value="16" />
+        <button type="button" class="chip" data-setcnt="10">10</button>
+        <button type="button" class="chip" data-setcnt="25">25</button>
+        <button type="button" class="chip" data-setcnt="all">Усі</button>
+      </div>
+    </div>
+    <button type="button" class="btn-primary" id="startBtn">🐷 Почати тест</button>
+    <button type="button" class="action-pill" style="width:100%;justify-content:center;margin-top:10px" id="toggleAllQ">Переглянути базу питань</button>
+    <div class="box hide" id="modDbBox" style="margin-top:12px"><div id="modDbList"></div></div>
+  </div>
+  <div id="viewFeed" class="hide">
+    <div class="feed-bar">
+      <button type="button" class="chip" style="padding:6px 12px" id="exitFeed">✕</button>
+      <b id="feedProgress" style="font-size:13.5px">0 / 16 • 🐷 мікс</b>
+      <b id="feedTimer" style="font-size:14px;color:var(--brand)">00:00</b>
+    </div>
+    <div id="feedList"></div>
+    <button type="button" class="btn-primary" id="finishBtn">Завершити та перевірити 🐖</button>
+  </div>
+  <div id="viewResult" class="hide">
+    <div class="box">
+      <h1>Результат 🐷</h1>
+      <div id="resText" style="color:var(--muted);font-size:14px;font-weight:600;margin:6px 0 14px"></div>
+      <div id="resBreakdown"></div>
+      <button type="button" class="btn-primary" style="margin-top:14px" id="afterResHome">На головну 🐽</button>
+    </div>
+  </div>
+  <div id="viewProfile" class="hide">
+    <h1>Профіль 🐷</h1>
+    <div class="sub-author" id="profUser">Користувач Telegram</div>
+    <div class="box">
+      <div class="sec-lbl">Тема оформлення (свинки)</div>
+      <div class="theme-grid">
+        <button type="button" class="theme-opt" data-settheme="pink">🐷 Рожева</button>
+        <button type="button" class="theme-opt" data-settheme="black">🐽 Чорно-рожева</button>
+        <button type="button" class="theme-opt" data-settheme="white">🐖 Біла</button>
+      </div>
+    </div>
+    <div class="tiles-grid">
+      <div class="tile-card"><div class="tile-ico">🐖</div><div class="tile-title" id="profSolved">0</div><div class="tile-sub">Пройдено завдань</div></div>
+      <div class="tile-card"><div class="tile-ico">🐷</div><div class="tile-title" id="profAcc">0%</div><div class="tile-sub">Точність</div></div>
+    </div>
+    <div class="box hide" id="adminBox">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="sec-lbl" style="margin:0">Хто проходив тести</span>
+        <button type="button" class="chip" style="padding:5px 10px;font-size:12px" id="refreshLogs">Оновити</button>
+      </div>
+      <div id="othersList"><div style="font-size:12.5px;color:var(--muted)">Підключи Google Таблицю в LOG_URL, щоб бачити всі проходження</div></div>
+    </div>
+  </div>
+</div>
+<nav class="bottom-nav">
+  <button type="button" class="nav-btn active" data-nav="home"><span class="nav-ico">🐷</span><span>Головна</span></button>
+  <button type="button" class="nav-btn" data-nav="starred"><span class="nav-ico">★</span><span>Обране</span></button>
+  <button type="button" class="nav-btn" data-nav="errors"><span class="nav-ico">🐽</span><span>Помилки</span></button>
+  <button type="button" class="nav-btn" data-nav="profile"><div class="nav-ava" id="navAva">🐷</div><span>Профіль</span></button>
+</nav>
+<script>
+const LOG_URL = "";
+const DB = window.QUIZ_DB || {
+  "Фізика • Модуль 1": [
