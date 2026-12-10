@@ -9,63 +9,54 @@
   <script src="flashcards.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* ================= ТЕМИ ОФОРМЛЕННЯ ================= */
-    :root, body[data-theme="pig"] {
-      --bg: #fdf6f8;
-      --bg-grad: linear-gradient(180deg, #fff5f8 0%, #fcf2f5 100%);
-      --card: #ffffff;
-      --tile: #f9edf1;
-      --text: #2a1820;
-      --muted: #8a6d79;
-      --brand: #e86b92;
-      --brand-s: rgba(232, 107, 146, 0.14);
-      --brand-shd: rgba(232, 107, 146, 0.25);
+    :root, body[data-theme="sakura"] {
+      --bg: #fdf4f7;
+      --bg-image:
+        radial-gradient(circle at 12px 12px, rgba(219, 112, 147, 0.08) 1.5px, transparent 1.6px),
+        linear-gradient(180deg, rgba(255, 245, 248, 0.92), rgba(252, 238, 243, 0.94)),
+        url('3997.jpg');
+      --bg-size: 24px 24px, cover, cover;
+      --card: rgba(255, 255, 255, 0.88);
+      --card-solid: #ffffff;
+      --tile: rgba(251, 234, 240, 0.85);
+      --text: #2d1b22;
+      --muted: #846571;
+      --brand: #de688e;
+      --brand-s: rgba(222, 104, 142, 0.14);
+      --brand-shd: rgba(222, 104, 142, 0.24);
       --mod-bg: #fef3c7;
-      --mod-text: #b45309;
+      --mod-text: #a16207;
       --ok: #10b981;
       --ok-s: rgba(16, 185, 129, 0.14);
       --err: #e11d48;
       --err-s: rgba(225, 29, 72, 0.14);
       --star: #f59e0b;
-      --brd: rgba(232, 107, 146, 0.13);
-      --shd: 0 8px 24px rgba(180, 95, 125, 0.07);
-      --logo-font: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      --brd: rgba(222, 104, 142, 0.16);
+      --shd: 0 10px 30px rgba(175, 90, 120, 0.08);
+      --logo-font: 'Cormorant Garamond', Georgia, serif;
+      --logo-style: italic;
+      --hero-img: url('3997.jpg');
+      --mascot-img: url('4001.jpg');
     }
 
-    body[data-theme="minimal"] {
-      --bg: #f6f5f2;
-      --bg-grad: linear-gradient(180deg, #f8f7f4 0%, #f2f0ec 100%);
-      --card: #ffffff;
-      --tile: #efede8;
-      --text: #1c1b18;
-      --muted: #6e6b64;
-      --brand: #3d5a45;
-      --brand-s: rgba(61, 90, 69, 0.12);
-      --brand-shd: rgba(61, 90, 69, 0.22);
-      --mod-bg: #e8e6df;
-      --mod-text: #4a4842;
-      --ok: #15803d;
-      --ok-s: rgba(21, 128, 61, 0.12);
-      --err: #b91c1c;
-      --err-s: rgba(185, 28, 28, 0.12);
-      --star: #d97706;
-      --brd: rgba(28, 27, 24, 0.08);
-      --shd: 0 6px 20px rgba(28, 27, 24, 0.05);
-      --logo-font: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    body[data-theme="dark"] {
-      --bg: #18151c;
-      --bg-grad: linear-gradient(180deg, #1b1720 0%, #151218 100%);
-      --card: #221e28;
-      --tile: #2c2634;
-      --text: #f5eff7;
-      --muted: #a699b0;
-      --brand: #f082a8;
-      --brand-s: rgba(240, 130, 168, 0.18);
-      --brand-shd: rgba(240, 130, 168, 0.28);
+    body[data-theme="noir"] {
+      --bg: #17151b;
+      --bg-image:
+        radial-gradient(circle at 14px 14px, rgba(242, 155, 185, 0.09) 1.5px, transparent 1.6px),
+        linear-gradient(180deg, rgba(23, 21, 27, 0.92), rgba(19, 17, 23, 0.95)),
+        url('4004.jpg');
+      --bg-size: 28px 28px, cover, cover;
+      --card: rgba(33, 30, 39, 0.88);
+      --card-solid: #211e27;
+      --tile: rgba(45, 40, 54, 0.85);
+      --text: #f6eff5;
+      --muted: #a696a4;
+      --brand: #f29bb9;
+      --brand-s: rgba(242, 155, 185, 0.16);
+      --brand-shd: rgba(242, 155, 185, 0.26);
       --mod-bg: rgba(251, 191, 36, 0.16);
       --mod-text: #fcd34d;
       --ok: #34d399;
@@ -73,9 +64,69 @@
       --err: #fb7185;
       --err-s: rgba(251, 113, 133, 0.16);
       --star: #fbbf24;
-      --brd: rgba(245, 239, 247, 0.08);
-      --shd: 0 10px 28px rgba(0, 0, 0, 0.35);
-      --logo-font: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      --brd: rgba(242, 155, 185, 0.12);
+      --shd: 0 12px 32px rgba(0, 0, 0, 0.36);
+      --logo-font: 'Cormorant Garamond', Georgia, serif;
+      --logo-style: italic;
+      --hero-img: url('3998.jpg');
+      --mascot-img: url('4005.jpg');
+    }
+
+    body[data-theme="retro"] {
+      --bg: #f3eff1;
+      --bg-image:
+        repeating-linear-gradient(45deg, rgba(168, 132, 148, 0.04) 0px, rgba(168, 132, 148, 0.04) 2px, transparent 2px, transparent 10px),
+        linear-gradient(180deg, rgba(246, 241, 243, 0.93), rgba(238, 232, 235, 0.95)),
+        url('3999.jpg');
+      --bg-size: auto, cover, cover;
+      --card: rgba(255, 253, 254, 0.9);
+      --card-solid: #fffdfe;
+      --tile: rgba(240, 231, 235, 0.88);
+      --text: #2c2529;
+      --muted: #786a71;
+      --brand: #b5657d;
+      --brand-s: rgba(181, 101, 125, 0.13);
+      --brand-shd: rgba(181, 101, 125, 0.22);
+      --mod-bg: #f5ebd6;
+      --mod-text: #8c6222;
+      --ok: #15803d;
+      --ok-s: rgba(21, 128, 61, 0.13);
+      --err: #be123c;
+      --err-s: rgba(190, 18, 60, 0.13);
+      --star: #d97706;
+      --brd: rgba(181, 101, 125, 0.14);
+      --shd: 0 8px 26px rgba(95, 75, 85, 0.07);
+      --logo-font: 'Cormorant Garamond', Georgia, serif;
+      --logo-style: italic;
+      --hero-img: url('3999.jpg');
+      --mascot-img: url('4000.jpg');
+    }
+
+    body[data-theme="minimal"] {
+      --bg: #f7f6f3;
+      --bg-image: linear-gradient(180deg, #f9f8f6 0%, #f3f1ed 100%);
+      --bg-size: cover;
+      --card: #ffffff;
+      --card-solid: #ffffff;
+      --tile: #f0eee9;
+      --text: #1e1d1b;
+      --muted: #6f6c66;
+      --brand: #3f5e4b;
+      --brand-s: rgba(63, 94, 75, 0.11);
+      --brand-shd: rgba(63, 94, 75, 0.2);
+      --mod-bg: #ebe8e0;
+      --mod-text: #4c4942;
+      --ok: #15803d;
+      --ok-s: rgba(21, 128, 61, 0.12);
+      --err: #b91c1c;
+      --err-s: rgba(185, 28, 28, 0.12);
+      --star: #d97706;
+      --brd: rgba(30, 29, 27, 0.08);
+      --shd: 0 6px 20px rgba(30, 29, 27, 0.04);
+      --logo-font: 'Plus Jakarta Sans', sans-serif;
+      --logo-style: normal;
+      --hero-img: none;
+      --mascot-img: none;
     }
 
     /* ================= БАЗОВІ СТИЛІ ================= */
@@ -89,28 +140,29 @@
     }
 
     body {
-      background: var(--bg);
-      background-image: var(--bg-grad);
+      background-color: var(--bg);
+      background-image: var(--bg-image);
+      background-size: var(--bg-size);
       background-attachment: fixed;
+      background-position: center;
       color: var(--text);
-      padding: 16px 16px 96px;
-      transition: background 0.3s ease, color 0.3s ease;
+      padding: 16px 16px 98px;
+      transition: background-color 0.35s ease, color 0.35s ease;
       min-height: 100vh;
     }
 
-    /* Сховати свинкові декоративні елементи в темі Мінімалізм */
-    body[data-theme="minimal"] .pig-only {
+    body[data-theme="minimal"] .deco-only {
       display: none !important;
     }
 
     button, .tap {
       cursor: pointer;
       user-select: none;
-      transition: transform 0.16s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
     }
 
     .wrap {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
@@ -126,32 +178,41 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-family: var(--logo-font);
-      font-weight: 700;
-      font-size: 23px;
       color: var(--brand);
-      letter-spacing: -0.3px;
     }
 
-    .logo-badge {
+    .logo-text {
+      font-family: var(--logo-font);
+      font-style: var(--logo-style);
+      font-weight: 700;
+      font-size: 29px;
+      letter-spacing: -0.2px;
+      line-height: 1;
+    }
+
+    .logo-avatar {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: var(--brand-s);
+      background-color: var(--brand-s);
+      background-image: var(--mascot-img);
+      background-size: cover;
+      background-position: center;
       border: 1.5px solid var(--brd);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      overflow: hidden;
+      box-shadow: var(--shd);
       flex-shrink: 0;
     }
 
-    .logo-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
+    body[data-theme="minimal"] .logo-avatar {
+      background-image: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    body[data-theme="minimal"] .logo-avatar::after {
+      content: "M";
     }
 
     .top-actions {
@@ -162,9 +223,11 @@
 
     .solved-pill {
       background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--brd);
       box-shadow: var(--shd);
-      padding: 7px 14px;
+      padding: 8px 15px;
       border-radius: 99px;
       font-size: 13.5px;
       font-weight: 800;
@@ -181,10 +244,12 @@
     }
 
     .icon-circle {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--brd);
       box-shadow: var(--shd);
       display: flex;
@@ -192,13 +257,13 @@
       justify-content: center;
       font-size: 16px;
       color: var(--text);
-      overflow: hidden;
     }
+    .icon-circle:active { transform: scale(0.94); }
 
     h1 {
       font-size: 28px;
       font-weight: 800;
-      letter-spacing: -0.6px;
+      letter-spacing: -0.5px;
       line-height: 1.2;
       margin-bottom: 14px;
     }
@@ -224,10 +289,12 @@
 
     .action-pill {
       background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--brd);
       box-shadow: var(--shd);
       color: var(--text);
-      padding: 9px 16px;
+      padding: 9px 17px;
       border-radius: 99px;
       font-size: 13.5px;
       font-weight: 700;
@@ -236,11 +303,12 @@
       gap: 6px;
       white-space: nowrap;
     }
-    .action-pill:active { transform: scale(0.97); }
+    .action-pill:active { transform: scale(0.96); }
     .action-pill.active {
-      background: var(--brand-s);
-      color: var(--brand);
+      background: var(--brand);
+      color: #fff;
       border-color: var(--brand);
+      box-shadow: 0 6px 16px var(--brand-shd);
     }
 
     /* ================= КАРТКИ ПРЕДМЕТІВ ================= */
@@ -249,27 +317,25 @@
       grid-template-columns: 1fr;
       gap: 13px;
     }
-    @media (min-width: 620px) {
+    @media (min-width: 640px) {
       .subjects-grid { grid-template-columns: 1fr 1fr; }
     }
 
     .module-card {
       background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--brd);
       box-shadow: var(--shd);
-      border-radius: 24px;
-      padding: 18px;
+      border-radius: 26px;
+      padding: 18px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    .module-card:hover {
-      transform: translateY(-2px);
-    }
-    .module-card:active {
-      transform: scale(0.985);
-    }
+    .module-card:hover { transform: translateY(-2px); }
+    .module-card:active { transform: scale(0.985); }
 
     .mod-tag {
       display: inline-block;
@@ -277,7 +343,7 @@
       color: var(--mod-text);
       font-size: 11px;
       font-weight: 800;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 99px;
       margin-bottom: 8px;
       letter-spacing: 0.3px;
@@ -310,8 +376,8 @@
     }
 
     .arrow-btn {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: var(--tile);
       display: flex;
@@ -325,10 +391,12 @@
     /* ================= ВНУТРІШНІ СЕКЦІЇ ПРЕДМЕТА ================= */
     .box {
       background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--brd);
       box-shadow: var(--shd);
-      border-radius: 24px;
-      padding: 18px;
+      border-radius: 26px;
+      padding: 20px;
       margin-bottom: 14px;
     }
 
@@ -350,7 +418,7 @@
       color: var(--muted);
       font-weight: 600;
       margin-bottom: 14px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .sec-lbl {
@@ -387,20 +455,20 @@
       background: var(--tile);
       border: 1px solid var(--brd);
       color: var(--text);
-      padding: 10px 15px;
-      border-radius: 20px;
+      padding: 10px 16px;
+      border-radius: 99px;
       font-size: 13px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .soft-btn:active { transform: scale(0.97); }
+    .soft-btn:active { transform: scale(0.96); }
     .soft-btn.primary {
       background: var(--brand);
       color: #fff;
       border-color: var(--brand);
-      box-shadow: 0 4px 14px var(--brand-shd);
+      box-shadow: 0 5px 15px var(--brand-shd);
     }
 
     .two-col-grid {
@@ -408,16 +476,18 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-    @media (max-width: 390px) {
+    @media (max-width: 400px) {
       .two-col-grid { grid-template-columns: 1fr; }
     }
 
     .sub-mini-card {
       background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--brd);
       box-shadow: var(--shd);
-      border-radius: 22px;
-      padding: 15px;
+      border-radius: 24px;
+      padding: 16px;
     }
     .sub-mini-card:active { transform: scale(0.98); }
     .sub-mini-title { font-size: 14.5px; font-weight: 800; margin-bottom: 4px; }
@@ -432,9 +502,11 @@
 
     .tile-card {
       background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1.5px solid var(--brd);
       box-shadow: var(--shd);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 16px 14px;
       text-align: center;
     }
@@ -445,9 +517,9 @@
     }
 
     .tile-ico {
-      width: 42px;
-      height: 42px;
-      border-radius: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
       margin: 0 auto 8px;
       display: flex;
       align-items: center;
@@ -456,7 +528,7 @@
       background: var(--brand-s);
       color: var(--brand);
     }
-    .tile-title { font-size: 14.5px; font-weight: 800; }
+    .tile-title { font-size: 15px; font-weight: 800; }
     .tile-sub { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 600; }
 
     .cnt-row {
@@ -465,10 +537,10 @@
       flex-wrap: wrap;
     }
     .cnt-inp {
-      width: 82px;
+      width: 84px;
       background: var(--tile);
       border: 1px solid var(--brd);
-      border-radius: 18px;
+      border-radius: 99px;
       padding: 11px;
       font-size: 15px;
       font-weight: 800;
@@ -479,8 +551,8 @@
       background: var(--tile);
       border: 1px solid var(--brd);
       color: var(--text);
-      padding: 11px 16px;
-      border-radius: 18px;
+      padding: 11px 17px;
+      border-radius: 99px;
       font-size: 13.5px;
       font-weight: 700;
     }
@@ -491,118 +563,83 @@
       color: #fff;
       border: none;
       padding: 15px;
-      border-radius: 22px;
+      border-radius: 99px;
       font-size: 15.5px;
       font-weight: 800;
-      box-shadow: 0 6px 18px var(--brand-shd);
+      box-shadow: 0 7px 20px var(--brand-shd);
     }
     .btn-primary:active { transform: scale(0.985); }
 
-    /* ================= СТРІЧКА ТЕСТІВ ================= */
-    .feed-bar {
-      position: sticky;
-      top: 10px;
-      z-index: 30;
+    /* ================= ПОСОРТОВАНІ ПОМИЛКИ ТА ОБРАНЕ ================= */
+    .collection-card {
       background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--brd);
       box-shadow: var(--shd);
-      border-radius: 22px;
-      padding: 9px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      border-radius: 26px;
+      padding: 18px 20px;
+      margin-bottom: 13px;
     }
 
-    .q-card {
-      background: var(--card);
-      border: 1px solid var(--brd);
-      box-shadow: var(--shd);
-      border-radius: 24px;
-      padding: 18px;
+    .collection-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .collection-count {
+      background: var(--brand-s);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .mod-pills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
       margin-bottom: 14px;
     }
 
-    .q-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .q-badge {
+    .sub-pill {
       background: var(--tile);
-      color: var(--muted);
+      border: 1px solid var(--brd);
+      color: var(--text);
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 99px;
     }
 
-    .q-text {
-      font-size: 15.5px;
-      font-weight: 700;
-      line-height: 1.48;
-      margin-bottom: 14px;
-      white-space: pre-line;
+    .empty-state {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--brd);
+      box-shadow: var(--shd);
+      border-radius: 28px;
+      padding: 36px 22px;
+      text-align: center;
     }
 
-    .star-btn {
-      font-size: 22px;
-      color: var(--muted);
-      padding: 2px 6px;
-      line-height: 1;
-    }
-    .star-btn.on { color: var(--star); }
-
-    .opt-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .opt-item {
-      width: 100%;
-      text-align: left;
-      background: var(--tile);
-      color: var(--text);
-      border: 2px solid transparent;
-      padding: 13px 16px;
-      border-radius: 20px;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.38;
-    }
-    .opt-item:active { transform: scale(0.99); }
-    .opt-item.pick {
-      border-color: var(--brand);
-      background: var(--brand-s);
-      color: var(--brand);
-    }
-    .opt-item.ok {
-      border-color: var(--ok);
-      background: var(--ok-s);
-      color: var(--ok);
-    }
-    .opt-item.err {
-      border-color: var(--err);
-      background: var(--err-s);
-      color: var(--err);
-    }
-
-    /* ================= МОДАЛКА ФЛЕШ-КАРТОК (3D FLIP) ================= */
+    /* ================= МОДАЛКА 3D ФЛЕШ-КАРТОК ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 14, 18, 0.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(18, 14, 18, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 100;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      animation: fadeIn 0.2s ease;
+      animation: fadeIn 0.22s ease;
     }
 
     @keyframes fadeIn {
@@ -613,10 +650,10 @@
     .fc-modal {
       width: 100%;
       max-width: 480px;
-      background: var(--card);
+      background: var(--card-solid);
       border: 1px solid var(--brd);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      border-radius: 28px;
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -627,29 +664,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
-    .fc-title-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .fc-title { font-size: 16px; font-weight: 800; }
+    .fc-counter { font-size: 12.5px; font-weight: 700; color: var(--muted); }
 
-    .fc-title {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .fc-counter {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    /* Сцена для 3D перевертання */
     .flip-scene {
       width: 100%;
-      height: 290px;
+      height: 300px;
       perspective: 1200px;
       cursor: pointer;
     }
@@ -660,7 +683,7 @@
       position: relative;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
-      transition: transform 0.6s cubic-bezier(0.34, 1.45, 0.64, 1);
+      transition: transform 0.65s cubic-bezier(0.34, 1.45, 0.64, 1);
     }
 
     .flip-card.is-flipped {
@@ -676,7 +699,7 @@
       -webkit-backface-visibility: hidden;
       background: var(--tile);
       border: 1.5px solid var(--brd);
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 24px 20px;
       display: flex;
       flex-direction: column;
@@ -688,7 +711,7 @@
 
     .flip-face.back {
       transform: rotateY(180deg);
-      background: var(--card);
+      background: var(--card-solid);
       border-color: var(--brand);
     }
 
@@ -716,12 +739,11 @@
       font-weight: 600;
     }
 
-    /* Виділення ключових слів на звороті картки */
     .kw {
       background: var(--mod-bg);
       color: var(--mod-text);
-      padding: 1px 6px;
-      border-radius: 8px;
+      padding: 1px 7px;
+      border-radius: 99px;
       font-weight: 800;
     }
 
@@ -737,31 +759,174 @@
       gap: 8px;
     }
 
-    /* ================= ТЕМИ В ПРОФІЛІ ================= */
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+    /* ================= СТРІЧКА ТЕСТІВ ================= */
+    .feed-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--brd);
+      box-shadow: var(--shd);
+      border-radius: 99px;
+      padding: 9px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .theme-opt {
+    .q-card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--brd);
+      box-shadow: var(--shd);
+      border-radius: 26px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
       background: var(--tile);
-      border: 2px solid transparent;
-      border-radius: 20px;
-      padding: 12px 8px;
-      text-align: center;
-      font-size: 12.5px;
+      color: var(--muted);
+      font-size: 12px;
       font-weight: 700;
-      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+
+    .q-text {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    .star-btn {
+      font-size: 22px;
+      color: var(--muted);
+      padding: 2px 6px;
+      line-height: 1;
+    }
+    .star-btn.on { color: var(--star); }
+
+    .opt-list {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 5px;
+      gap: 9px;
     }
-    .theme-opt.active {
+
+    .opt-item {
+      width: 100%;
+      text-align: left;
+      background: var(--tile);
+      color: var(--text);
+      border: 2px solid transparent;
+      padding: 13px 17px;
+      border-radius: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.38;
+    }
+    .opt-item:active { transform: scale(0.99); }
+    .opt-item.pick {
       border-color: var(--brand);
       background: var(--brand-s);
       color: var(--brand);
+    }
+    .opt-item.ok {
+      border-color: var(--ok);
+      background: var(--ok-s);
+      color: var(--ok);
+    }
+    .opt-item.err {
+      border-color: var(--err);
+      background: var(--err-s);
+      color: var(--err);
+    }
+
+    /* ================= ПРОФІЛЬ ТА КАРТКИ ТЕМ ================= */
+    .profile-hero {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--brd);
+      box-shadow: var(--shd);
+      border-radius: 28px;
+      padding: 20px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .profile-ava {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: var(--brand-s);
+      background-image: var(--mascot-img);
+      background-size: cover;
+      background-position: center;
+      border: 2px solid var(--brand);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+    body[data-theme="minimal"] .profile-ava {
+      background-image: none;
+    }
+
+    .theme-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .theme-card-opt {
+      background: var(--tile);
+      border: 2px solid transparent;
+      border-radius: 24px;
+      padding: 12px;
+      text-align: left;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .theme-card-opt.active {
+      border-color: var(--brand);
+      background: var(--brand-s);
+    }
+
+    .theme-preview-swatch {
+      width: 100%;
+      height: 44px;
+      border-radius: 16px;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(128, 128, 128, 0.15);
+    }
+
+    .theme-card-name {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .theme-card-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     /* ================= НИЖНЯ НАВІГАЦІЯ ================= */
@@ -771,6 +936,8 @@
       left: 0;
       right: 0;
       background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--brd);
       display: flex;
       justify-content: space-around;
@@ -792,9 +959,7 @@
       min-width: 68px;
       position: relative;
     }
-    .nav-btn.active {
-      color: var(--brand);
-    }
+    .nav-btn.active { color: var(--brand); }
 
     .nav-ico {
       width: 24px;
@@ -824,9 +989,9 @@
       color: #fff;
       font-size: 10px;
       font-weight: 800;
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 99px;
-      min-width: 16px;
+      min-width: 17px;
       text-align: center;
     }
 
@@ -834,48 +999,46 @@
       padding: 12px 0;
       border-bottom: 1px solid var(--brd);
       font-size: 13.5px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
     .row-item:last-child { border-bottom: none; }
 
-    .pig-illustration {
-      width: 56px;
-      height: 56px;
-      border-radius: 20px;
-      object-fit: cover;
-      background: var(--brand-s);
+    .subj-banner {
+      width: 58px;
+      height: 58px;
+      border-radius: 22px;
+      background-color: var(--brand-s);
+      background-image: var(--hero-img);
+      background-size: cover;
+      background-position: center;
       flex-shrink: 0;
+      border: 1px solid var(--brd);
     }
 
     .hide { display: none !important; }
   </style>
 </head>
-<body data-theme="pig">
+<body data-theme="sakura">
 <div class="wrap">
-  <!-- ВЕРХНЯ ПАНЕЛЬ -->
+  <!-- ШАПКА -->
   <div class="topbar">
     <div class="logo tap" id="logoHome">
-      <div class="logo-badge">
-        <img src="3989.jpg" alt="" class="pig-only" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
-        <span style="display:none" class="pig-only">🐷</span>
-        <span class="min-logo-dot">✦</span>
-      </div>
-      <span>MedTests</span>
-      <span class="pig-only" style="font-size:15px">♥</span>
+      <div class="logo-avatar"></div>
+      <span class="logo-text">MedTests</span>
     </div>
     <div class="top-actions">
       <div class="solved-pill" title="Пройдено питань">
         <span class="heart-ico">♥</span>
         <span id="topSolved">0</span>
       </div>
-      <button type="button" class="icon-circle" id="themeToggle" title="Змінити тему">🎨</button>
+      <button type="button" class="icon-circle" id="themeToggle" title="Перемкнути тему">✦</button>
     </div>
   </div>
 
   <!-- ГОЛОВНИЙ ЕКРАН: ПРЕДМЕТИ -->
   <div id="viewHome">
     <h1>Предмети</h1>
-    <div class="pill-row" id="modFilterRow">
+    <div class="pill-row">
       <button type="button" class="action-pill active" data-modfilter="all">Усі предмети</button>
       <button type="button" class="action-pill" data-modfilter="1">Модуль 1</button>
       <button type="button" class="action-pill" data-modfilter="2">Модуль 2</button>
@@ -930,10 +1093,17 @@
     <div class="box hide" id="modDbBox" style="margin-top:12px"><div id="modDbList"></div></div>
   </div>
 
+  <!-- ЕКРАН ПОСОРТОВАНИХ ПОМИЛОК / ОБРАНОГО -->
+  <div id="viewCollection" class="hide">
+    <h1 id="colTitle">Помилки</h1>
+    <div class="sub-caption" id="colSub">Згруповано за предметами та розділами</div>
+    <div id="colList"></div>
+  </div>
+
   <!-- ЕКРАН ПРОХОДЖЕННЯ ТЕСТУ -->
   <div id="viewFeed" class="hide">
     <div class="feed-bar">
-      <button type="button" class="chip" style="padding:6px 12px" id="exitFeed">✕</button>
+      <button type="button" class="chip" style="padding:6px 13px" id="exitFeed">✕</button>
       <b id="feedProgress" style="font-size:13.5px">0 / 20</b>
       <b id="feedTimer" style="font-size:14px;color:var(--brand)">00:00</b>
     </div>
@@ -954,23 +1124,11 @@
   <!-- ЕКРАН ПРОФІЛЮ -->
   <div id="viewProfile" class="hide">
     <h1>Профіль</h1>
-    <div class="sub-caption" id="profUser">Студент • 1 курс</div>
-
-    <div class="box">
-      <div class="sec-lbl">Тема оформлення</div>
-      <div class="theme-grid" id="themeGrid">
-        <button type="button" class="theme-opt" data-settheme="pig">
-          <span style="font-size:20px">🐷</span>
-          <span>Свиняча</span>
-        </button>
-        <button type="button" class="theme-opt" data-settheme="minimal">
-          <span style="font-size:20px">🌿</span>
-          <span>Мінімалізм</span>
-        </button>
-        <button type="button" class="theme-opt" data-settheme="dark">
-          <span style="font-size:20px">🌙</span>
-          <span>Темна</span>
-        </button>
+    <div class="profile-hero">
+      <div class="profile-ava" id="profAva"></div>
+      <div>
+        <div style="font-size:18px;font-weight:800" id="profUser">Студент-медик</div>
+        <div style="font-size:13px;color:var(--muted);font-weight:600;margin-top:2px" id="profSub">1 курс • Медицина</div>
       </div>
     </div>
 
@@ -987,21 +1145,35 @@
       </div>
     </div>
 
+    <div class="box">
+      <div class="sec-lbl">Оформлення та настрій</div>
+      <div class="theme-cards-grid" id="themeGrid"></div>
+    </div>
+
+    <div class="box">
+      <div class="sec-lbl">Керування прогресом</div>
+      <div class="sec-desc">Скинути статистику пройдених питань, помилок або обраного</div>
+      <div class="btn-row-wrap">
+        <button type="button" class="soft-btn" id="clearErrBtn">Очистити помилки</button>
+        <button type="button" class="soft-btn" id="resetStatsBtn">Скинути статистику</button>
+      </div>
+    </div>
+
     <div class="box hide" id="adminBox">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
         <span class="sec-lbl" style="margin:0">Журнал проходжень</span>
-        <button type="button" class="chip" style="padding:5px 10px;font-size:12px" id="refreshLogs">Оновити</button>
+        <button type="button" class="chip" style="padding:5px 11px;font-size:12px" id="refreshLogs">Оновити</button>
       </div>
       <div id="othersList"><div style="font-size:12.5px;color:var(--muted)">Підключи Google Таблицю в LOG_URL, щоб бачити проходження</div></div>
     </div>
   </div>
 </div>
 
-<!-- МОДАЛКА ФЛЕШ-КАРТОК ІЗ 3D-ПЕРЕВЕРТАННЯМ -->
+<!-- МОДАЛКА 3D ФЛЕШ-КАРТОК -->
 <div class="modal-backdrop hide" id="fcModalBackdrop">
   <div class="fc-modal">
     <div class="fc-head">
-      <div class="fc-title-wrap">
+      <div>
         <div class="fc-title" id="fcModalTitle">Флеш-картки</div>
         <div class="fc-counter" id="fcCounter">1 / 10</div>
       </div>
@@ -1011,13 +1183,13 @@
     <div class="flip-scene" id="flipScene">
       <div class="flip-card" id="flipCard">
         <div class="flip-face front">
-          <span class="fc-side-tag" id="fcFrontTag">Термін / Питання</span>
-          <div class="fc-body-text" id="fcFrontText">Натисни, щоб перевернути</div>
-          <span class="fc-tap-hint">↻ Натисни на картку</span>
+          <span class="fc-side-tag">Термін / Питання</span>
+          <div class="fc-body-text" id="fcFrontText"></div>
+          <span class="fc-tap-hint">↻ Натисни на картку, щоб перевернути</span>
         </div>
         <div class="flip-face back">
           <span class="fc-side-tag">Визначення / Відповідь</span>
-          <div class="fc-body-text" id="fcBackText">Відповідь з ключовими словами</div>
+          <div class="fc-body-text" id="fcBackText"></div>
           <span class="fc-tap-hint">↻ Повернути назад</span>
         </div>
       </div>
@@ -1064,19 +1236,35 @@
 <script>
 const LOG_URL = "";
 
-/* Підхоплення наявних баз питань і флеш-карток із questions.js та flashcards.js */
 const RAW_DB = window.QUIZ_DB || {};
 const RAW_FC = window.FLASHCARDS_DB || window.FLASHCARDS || {};
 
-/* Архітектура тем (легко розширюється додаванням нового об'єкта) */
+/* Архітектура повноцінних тем оформлення */
 const THEMES = {
-  pig: { name: "Свиняча", icon: "🐷" },
-  minimal: { name: "Мінімалізм", icon: "🌿" },
-  dark: { name: "Темна", icon: "🌙" }
+  sakura: {
+    name: "Сакура та котики",
+    desc: "Ніжна пастель і весняний цвіт",
+    swatch: "url('3997.jpg'), linear-gradient(135deg, #fce7f3, #fef3c7)"
+  },
+  noir: {
+    name: "Оксамитовий нуар",
+    desc: "Глибокий графіт і рожевий шовк",
+    swatch: "url('3998.jpg'), linear-gradient(135deg, #1f1b24, #3b2836)"
+  },
+  retro: {
+    name: "Ретро-пастель",
+    desc: "Вінтажна пудра й естетика текстур",
+    swatch: "url('3999.jpg'), linear-gradient(135deg, #f3e8ee, #d6cfd3)"
+  },
+  minimal: {
+    name: "Мінімалізм",
+    desc: "Чистий спокій без зайвого декору",
+    swatch: "linear-gradient(135deg, #f7f6f3, #e6e3dc)"
+  }
 };
 const THEME_KEYS = Object.keys(THEMES);
 
-/* Структура предметів згідно з ТЗ */
+/* Структура 6 предметів */
 const SUBJECTS = [
   {
     id: "anatomy",
@@ -1084,9 +1272,9 @@ const SUBJECTS = [
     modules: [1, 2],
     moduleLabel: "МОДУЛЬ 1–2",
     icon: "🫀",
-    pigImg: "3986.jpg",
     subtitle: "Остеологія, артрологія, міологія, спланхнологія",
-    sections: ["flashcards", "notes", "anatomy_mod1", "krok"]
+    sections: ["flashcards", "notes", "anatomy_mod1", "krok"],
+    dbKeywords: ["анатом", "остеолог", "міолог", "спланхн", "крок"]
   },
   {
     id: "chem",
@@ -1094,9 +1282,9 @@ const SUBJECTS = [
     modules: [1, 2],
     moduleLabel: "МОДУЛЬ 1–2",
     icon: "🧪",
-    pigImg: "3985.jpg",
     subtitle: "Біоорганічна хімія, розчини, обмін речовин",
-    sections: ["flashcards", "module_tests", "notes_videos"]
+    sections: ["flashcards", "module_tests", "notes_videos"],
+    dbKeywords: ["хім", "біоорган", "органіч"]
   },
   {
     id: "histology",
@@ -1104,9 +1292,9 @@ const SUBJECTS = [
     modules: [1],
     moduleLabel: "МОДУЛЬ 1",
     icon: "🔬",
-    pigImg: "3984.jpg",
     subtitle: "Загальна гістологія, клітина, тканини",
-    sections: ["placeholder"]
+    sections: ["placeholder"],
+    dbKeywords: ["гістолог", "цитолог", "ембріолог"]
   },
   {
     id: "latin",
@@ -1114,9 +1302,9 @@ const SUBJECTS = [
     modules: [2],
     moduleLabel: "МОДУЛЬ 2",
     icon: "🏛️",
-    pigImg: "3982.jpg",
     subtitle: "Клінічна та фармацевтична термінологія",
-    sections: ["latin_cards"]
+    sections: ["latin_cards"],
+    dbKeywords: ["латин", "термінолог"]
   },
   {
     id: "medbio",
@@ -1124,9 +1312,9 @@ const SUBJECTS = [
     modules: [2],
     moduleLabel: "МОДУЛЬ 2",
     icon: "🧬",
-    pigImg: "3981.jpg",
     subtitle: "Молекулярна біологія, генетика, паразитологія",
-    sections: ["module_tests", "oral_cards"]
+    sections: ["module_tests", "oral_cards"],
+    dbKeywords: ["біолог", "молекуляр", "генетик"]
   },
   {
     id: "medphys",
@@ -1134,10 +1322,10 @@ const SUBJECTS = [
     modules: [2],
     moduleLabel: "МОДУЛЬ 2",
     icon: "⚡",
-    pigImg: "3980.jpg",
     subtitle: "Біофізика, медична апаратура, електродинаміка",
     sections: ["module_tests", "oral_cards"],
-    defaultDbKeys: ["Фізика • Модуль 1", "Фізика • Модуль 2", "Медична фізика"]
+    dbKeywords: ["фізик", "біофізик"],
+    fallbackAllUnmatched: true
   }
 ];
 
@@ -1147,13 +1335,14 @@ let star = new Set(JSON.parse(localStorage.getItem("qs2") || "[]"));
 let totalSolved = Number(localStorage.getItem("q_solved") || "0");
 let totalCorrect = Number(localStorage.getItem("q_corr") || "0");
 let savedTheme = localStorage.getItem("q_palette");
-let theme = THEME_KEYS.includes(savedTheme) ? savedTheme : "pig";
+let theme = THEME_KEYS.includes(savedTheme) ? savedTheme : "sakura";
 let isOwner = localStorage.getItem("q_owner") === "1";
 
 let modFilter = "all";
 let curSubject = SUBJECTS[0];
 let curQuizTitle = "";
 let curQuizQuestions = [];
+let lastViewBeforeFeed = "viewQuizSetup";
 let pool = "all";
 let mode = "learn";
 let feed = [];
@@ -1168,7 +1357,6 @@ let fcIndex = 0;
 
 const g = id => document.getElementById(id);
 
-/* Перемішування масиву (Fisher-Yates) */
 function shuffleArray(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -1178,7 +1366,6 @@ function shuffleArray(arr) {
   return copy;
 }
 
-/* Перемішування варіантів відповіді зі збереженням індексу правильної */
 function shuffleQuestionOptions(qObj) {
   const indexed = qObj.o.map((text, origIdx) => ({
     text,
@@ -1192,34 +1379,50 @@ function shuffleQuestionOptions(qObj) {
   };
 }
 
-/* Отримання питань для предмета з наявного window.QUIZ_DB */
-function getQuestionsForSubject(subj, topicFilter = null) {
-  let collected = [];
-  const keys = Object.keys(RAW_DB);
-
-  keys.forEach(k => {
-    const kl = k.toLowerCase();
-    const matchByTitle = kl.includes(subj.title.toLowerCase().split(" ")[0]);
-    const matchByDef = (subj.defaultDbKeys || []).some(dk => dk.toLowerCase() === kl);
-    if (matchByTitle || matchByDef) {
-      const items = RAW_DB[k] || [];
-      if (topicFilter) {
-        collected.push(...items.filter(q => (q.topic || "").toLowerCase().includes(topicFilter.toLowerCase())));
-      } else {
-        collected.push(...items);
-      }
+/* Визначення приналежності ключа бази даних до конкретного предмета */
+function matchKeyToSubject(dbKey) {
+  const kl = dbKey.toLowerCase();
+  for (const subj of SUBJECTS) {
+    if (subj.dbKeywords.some(kw => kl.includes(kw))) {
+      return subj;
     }
-  });
-
-  /* Фолбек для фізики/тестів, якщо в questions.js ключі названі інакше */
-  if (!collected.length && subj.id === "medphys" && keys.length) {
-    collected = Object.values(RAW_DB).flat();
   }
-  return collected;
+  return SUBJECTS.find(s => s.fallbackAllUnmatched) || SUBJECTS[0];
 }
 
-/* Отримання флеш-карток для предмета з flashcards.js або демо-набору */
-function getCardsForSubject(subj, kindLabel) {
+/* Отримання згрупованих по предметах та розділах питань із RAW_DB */
+function getGroupedDatabase() {
+  const map = new Map();
+  SUBJECTS.forEach(s => map.set(s.id, { subject: s, groups: [], allQuestions: [] }));
+
+  Object.keys(RAW_DB).forEach(dbKey => {
+    const items = RAW_DB[dbKey] || [];
+    const subj = matchKeyToSubject(dbKey);
+    const entry = map.get(subj.id);
+    entry.groups.push({ groupName: dbKey, items });
+    entry.allQuestions.push(...items);
+  });
+
+  return map;
+}
+
+function getQuestionsForSubject(subj, topicFilter = null) {
+  const grouped = getGroupedDatabase();
+  const entry = grouped.get(subj.id);
+  if (!entry) return [];
+  if (!topicFilter) return entry.allQuestions;
+
+  const tf = topicFilter.toLowerCase();
+  const byGroup = entry.groups
+    .filter(gr => gr.groupName.toLowerCase().includes(tf))
+    .flatMap(gr => gr.items);
+  if (byGroup.length) return byGroup;
+
+  return entry.allQuestions.filter(q => (q.topic || q.q || "").toLowerCase().includes(tf));
+}
+
+/* Флеш-картки з flashcards.js або демонстраційний набір */
+function getCardsForSubject(subj) {
   if (Array.isArray(RAW_FC)) {
     const filtered = RAW_FC.filter(c => !c.subject || c.subject === subj.id || c.subject === subj.title);
     if (filtered.length) return filtered;
@@ -1230,20 +1433,18 @@ function getCardsForSubject(subj, kindLabel) {
     if (allCards.length && subj.id === "medphys") return allCards;
   }
 
-  /* Демо-картки з виділенням ключових слів, поки файл не наповнено */
   return [
     {
-      term: `${subj.title}: приклад терміна 1`,
+      term: `${subj.title} • Ключовий термін 1`,
       def: `Визначення з виділеними <span class="kw">ключовими словами</span> та основним <span class="kw">механізмом дії</span> для швидкого запам'ятовування.`
     },
     {
-      term: `${subj.title}: приклад терміна 2`,
+      term: `${subj.title} • Ключовий термін 2`,
       def: `Натисни на картку ще раз, щоб повернути лицьову сторону, або гортай далі для перевірки <span class="kw">головних маркерів</span>.`
     }
   ];
 }
 
-/* Підсвічування ключових слів у тексті картки, якщо передано масив keywords */
 function formatCardBack(card) {
   let text = card.def || card.definition || card.a || card.back || "";
   if (Array.isArray(card.keywords) && card.keywords.length) {
@@ -1258,12 +1459,9 @@ function formatCardBack(card) {
 
 /* Керування темами */
 function applyTheme(t) {
-  theme = THEME_KEYS.includes(t) ? t : "pig";
+  theme = THEME_KEYS.includes(t) ? t : "sakura";
   localStorage.setItem("q_palette", theme);
   document.body.setAttribute("data-theme", theme);
-  const logoDot = document.querySelector(".min-logo-dot");
-  if (logoDot) logoDot.style.display = theme === "minimal" ? "inline" : "none";
-  if (g("themeToggle")) g("themeToggle").textContent = THEMES[theme].icon;
   document.querySelectorAll("[data-settheme]").forEach(b => {
     b.classList.toggle("active", b.dataset.settheme === theme);
   });
@@ -1296,7 +1494,7 @@ function updateBadges() {
 }
 
 function switchScreen(name) {
-  ["viewHome", "viewSubject", "viewQuizSetup", "viewFeed", "viewResult", "viewProfile"].forEach(v => g(v).classList.add("hide"));
+  ["viewHome", "viewSubject", "viewQuizSetup", "viewCollection", "viewFeed", "viewResult", "viewProfile"].forEach(v => g(v).classList.add("hide"));
   g(name).classList.remove("hide");
   window.scrollTo(0, 0);
 }
@@ -1305,7 +1503,7 @@ function setNavActive(tab) {
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === tab));
 }
 
-/* Рендер головного екрана: «Предмети» */
+/* Головний екран: «Предмети» */
 function renderHome() {
   updateBadges();
   const filtered = SUBJECTS.filter(s => {
@@ -1332,7 +1530,7 @@ function renderHome() {
   }).join("");
 }
 
-/* Відкриття картки конкретного предмета з його розділами */
+/* Екран конкретного предмета */
 function openSubject(subjId) {
   curSubject = SUBJECTS.find(s => s.id === subjId) || SUBJECTS[0];
   const qList = getQuestionsForSubject(curSubject);
@@ -1341,7 +1539,7 @@ function openSubject(subjId) {
 
   g("subjectHeaderCard").innerHTML = `
     <div style="display:flex;align-items:center;gap:14px">
-      <img src="${curSubject.pigImg}" alt="" class="pig-illustration pig-only" onerror="this.style.display='none'">
+      <div class="subj-banner deco-only"></div>
       <div style="flex:1">
         <span class="mod-tag">${curSubject.moduleLabel}</span>
         <div style="font-size:20px;font-weight:800;line-height:1.25;margin-bottom:4px">${curSubject.icon} ${curSubject.title}</div>
@@ -1359,7 +1557,6 @@ function openSubject(subjId) {
 
   const secHtml = [];
 
-  /* Флеш-картки */
   if (curSubject.sections.includes("flashcards")) {
     secHtml.push(`
       <div class="box">
@@ -1372,67 +1569,62 @@ function openSubject(subjId) {
     `);
   }
 
-  /* Картки з термінологією (Латинська мова) */
   if (curSubject.sections.includes("latin_cards")) {
     secHtml.push(`
       <div class="box">
         <div class="sec-header">
           <div class="sec-title">Картки з термінологією</div>
-          <button type="button" class="soft-btn primary" data-openfc="Латинська термінологія">Відкрити картки</button>
+          <button type="button" class="soft-btn primary" data-openfc="Картки з термінологією">Відкрити картки</button>
         </div>
-        <div class="sec-desc" style="margin-bottom:0">Латинські терміни, клінічні та фармацевтичні основи з 3D-перевертанням</div>
+        <div class="sec-desc" style="margin-bottom:0">Латинська термінологія з 3D-перевертанням по кліку</div>
       </div>
     `);
   }
 
-  /* Картки для усного опитування (Медбіологія, Медфізика) */
   if (curSubject.sections.includes("oral_cards")) {
     secHtml.push(`
       <div class="box">
         <div class="sec-header">
           <div class="sec-title">Картки для усного опитування</div>
-          <button type="button" class="soft-btn primary" data-openfc="Усне опитування">Вчити визначення</button>
+          <button type="button" class="soft-btn primary" data-openfc="Усне опитування">Вчити картки</button>
         </div>
-        <div class="sec-desc" style="margin-bottom:0">Короткі наукові визначення та маркери з підсвічуванням ключових слів</div>
+        <div class="sec-desc" style="margin-bottom:0">Визначення та ключові маркери для підготовки до усного опитування</div>
       </div>
     `);
   }
 
-  /* Конспекти (Анатомія) */
   if (curSubject.sections.includes("notes")) {
     secHtml.push(`
       <div class="box">
         <div class="sec-title" style="margin-bottom:4px">Конспекти</div>
-        <div class="sec-desc">Структуровані таблиці, схеми та латинська номенклатура</div>
+        <div class="sec-desc">Таблиці, схеми та анатомічна номенклатура</div>
         <div class="btn-row-wrap">
-          <button type="button" class="soft-btn" data-info="Розділ конспектів готовий до підключення PDF/текстів">📖 Остеологія та артрологія</button>
-          <button type="button" class="soft-btn" data-info="Розділ конспектів готовий до підключення PDF/текстів">📖 Міологія та спланхнологія</button>
+          <button type="button" class="soft-btn" data-info="Розділ конспектів готовий до наповнення">📖 Остеологія та артрологія</button>
+          <button type="button" class="soft-btn" data-info="Розділ конспектів готовий до наповнення">📖 Міологія та спланхнологія</button>
         </div>
       </div>
     `);
   }
 
-  /* Конспекти та відео (Біологічна та органічна хімія) */
   if (curSubject.sections.includes("notes_videos")) {
     secHtml.push(`
       <div class="box">
         <div class="sec-title" style="margin-bottom:4px">Конспекти та відео</div>
-        <div class="sec-desc">Окремий простір для реакцій, схем обміну та відеорозборів</div>
+        <div class="sec-desc">Окремий розділ для конспектів та відеоматеріалів</div>
         <div class="two-col-grid">
-          <div class="sub-mini-card tap" data-info="Тут можна прикріпити файли конспектів із хімії">
+          <div class="sub-mini-card tap" data-info="Розділ конспектів готовий до наповнення">
             <div class="sub-mini-title">📑 Конспекти</div>
-            <div class="sub-mini-sub">Формули, механізми реакцій, шпаргалки</div>
+            <div class="sub-mini-sub">Схеми, формули та нотатки</div>
           </div>
-          <div class="sub-mini-card tap" data-info="Тут можна додати посилання на навчальні відео">
-            <div class="sub-mini-title">🎬 Відеорозбори</div>
-            <div class="sub-mini-sub">Пояснення складних тем та задач</div>
+          <div class="sub-mini-card tap" data-info="Розділ відео готовий до наповнення">
+            <div class="sub-mini-title">🎬 Відео</div>
+            <div class="sub-mini-sub">Пояснення та розбори тем</div>
           </div>
         </div>
       </div>
     `);
   }
 
-  /* Тести для 1 модуля Анатомії (весь модуль або по темах) */
   if (curSubject.sections.includes("anatomy_mod1")) {
     secHtml.push(`
       <div class="box">
@@ -1453,7 +1645,6 @@ function openSubject(subjId) {
     `);
   }
 
-  /* Тести КРОК (Анатомія: КРОК по роках та Файли від викладачки) */
   if (curSubject.sections.includes("krok")) {
     secHtml.push(`
       <div style="margin-top:6px;margin-bottom:14px">
@@ -1461,18 +1652,17 @@ function openSubject(subjId) {
         <div class="two-col-grid">
           <div class="sub-mini-card tap" data-setupquiz="КРОК по роках" data-topic="крок">
             <div class="sub-mini-title">📚 КРОК по роках</div>
-            <div class="sub-mini-sub">База буклетів попередніх років</div>
+            <div class="sub-mini-sub">Буклети попередніх років</div>
           </div>
           <div class="sub-mini-card tap" data-setupquiz="Файли від викладачки" data-topic="викладач">
             <div class="sub-mini-title">🗂️ Файли від викладачки</div>
-            <div class="sub-mini-sub">Добірки та кафедральні тести</div>
+            <div class="sub-mini-sub">Матеріали та тести від викладачки</div>
           </div>
         </div>
       </div>
     `);
   }
 
-  /* Тести для модуля (Хімія, Медбіологія, Медфізика) */
   if (curSubject.sections.includes("module_tests")) {
     secHtml.push(`
       <div class="box">
@@ -1480,18 +1670,17 @@ function openSubject(subjId) {
           <div class="sec-title">Тести для модуля</div>
           <button type="button" class="soft-btn primary" data-setupquiz="${curSubject.moduleLabel}">Відкрити тести</button>
         </div>
-        <div class="sec-desc" style="margin-bottom:0">Тренування та контроль знань із перемішуванням питань і варіантів</div>
+        <div class="sec-desc" style="margin-bottom:0">Перемішування питань і варіантів відповідей</div>
       </div>
     `);
   }
 
-  /* Заготовка для Гістології */
   if (curSubject.sections.includes("placeholder")) {
     secHtml.push(`
       <div class="box" style="text-align:center;padding:28px 18px">
         <div style="font-size:32px;margin-bottom:8px">🔬</div>
         <div class="sec-title" style="margin-bottom:6px">Розділ готується до наповнення</div>
-        <div class="sec-desc" style="margin-bottom:0">Тут з'являться препарати, конспекти, флеш-картки та тести для Модуля 1</div>
+        <div class="sec-desc" style="margin-bottom:0">Матеріали для Модуля 1 будуть додані пізніше</div>
       </div>
     `);
   }
@@ -1500,7 +1689,81 @@ function openSubject(subjId) {
   switchScreen("viewSubject");
 }
 
-/* Відкриття налаштування тесту */
+/* Посортовані «Помилки» та «Обране» за предметами та розділами */
+function openSortedCollection(type) {
+  const isErrors = type === "errors";
+  const targetSet = isErrors ? err : star;
+  g("colTitle").textContent = isErrors ? "Помилки" : "Обране";
+  g("colSub").textContent = isErrors
+    ? "Питання з помилками, посортовані за предметами"
+    : "Збережені питання, посортовані за предметами";
+
+  const grouped = getGroupedDatabase();
+  const cardsHtml = [];
+  let totalItems = 0;
+
+  SUBJECTS.forEach(subj => {
+    const entry = grouped.get(subj.id);
+    if (!entry) return;
+    const matchedQuestions = entry.allQuestions.filter(q => targetSet.has(q.id));
+    if (!matchedQuestions.length) return;
+    totalItems += matchedQuestions.length;
+
+    const subGroupPills = entry.groups
+      .map(gr => {
+        const cnt = gr.items.filter(q => targetSet.has(q.id)).length;
+        return cnt > 0 ? `<button type="button" class="sub-pill" data-runcol="${type}" data-colsubj="${subj.id}" data-colgroup="${encodeURIComponent(gr.groupName)}">${gr.groupName} (${cnt})</button>` : "";
+      })
+      .filter(Boolean)
+      .join("");
+
+    cardsHtml.push(`
+      <div class="collection-card">
+        <div class="collection-head">
+          <div>
+            <span class="mod-tag">${subj.moduleLabel}</span>
+            <div class="mod-name">${subj.icon} ${subj.title}</div>
+          </div>
+          <span class="collection-count">${matchedQuestions.length} пит.</span>
+        </div>
+        ${subGroupPills ? `<div class="mod-pills-list">${subGroupPills}</div>` : ""}
+        <div class="btn-row-wrap">
+          <button type="button" class="soft-btn primary" data-runcol="${type}" data-colsubj="${subj.id}">Пройти предмет (${matchedQuestions.length})</button>
+          <button type="button" class="soft-btn" data-togglecollist="${subj.id}">Список питань</button>
+        </div>
+        <div class="hide" id="collist_${subj.id}" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--brd)">
+          ${matchedQuestions.map((x, idx) => `
+            <div class="row-item">
+              <b>${idx + 1}.</b> ${x.q}
+              <div style="color:var(--ok);font-size:12.5px;font-weight:700;margin-top:4px">✓ ${x.o[x.c]}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `);
+  });
+
+  if (!totalItems) {
+    g("colList").innerHTML = `
+      <div class="empty-state">
+        <div style="font-size:34px;margin-bottom:8px">${isErrors ? "✨" : "☆"}</div>
+        <div class="sec-title" style="margin-bottom:6px">${isErrors ? "Помилок поки немає" : "В обраному поки порожньо"}</div>
+        <div class="sec-desc" style="margin-bottom:0">${isErrors ? "Усі пройдені питання виконані без помилок" : "Натискай зірочку біля питання під час тесту, щоб зберегти його сюди"}</div>
+      </div>
+    `;
+  } else {
+    g("colList").innerHTML = `
+      <div style="margin-bottom:14px">
+        <button type="button" class="action-pill" data-runcolall="${type}">Пройти всі посортовані (${totalItems})</button>
+      </div>
+      ${cardsHtml.join("")}
+    `;
+  }
+
+  switchScreen("viewCollection");
+}
+
+/* Налаштування тесту */
 function openQuizSetup(subtitle, topicFilter = null) {
   curQuizTitle = `${curSubject.title} • ${subtitle}`;
   let list = getQuestionsForSubject(curSubject, topicFilter);
@@ -1528,7 +1791,7 @@ function openQuizSetup(subtitle, topicFilter = null) {
 }
 
 /* Запуск тесту */
-function startQuiz(customList) {
+function startQuiz(customList, returnView = "viewQuizSetup", preserveOrder = false) {
   let l = customList ? [...customList] : [...curQuizQuestions];
   if (!customList) {
     if (pool === "errors") l = l.filter(x => err.has(x.id));
@@ -1536,7 +1799,8 @@ function startQuiz(customList) {
   }
   if (!l.length) return alert("Тут поки немає питань!");
 
-  l = shuffleArray(l);
+  lastViewBeforeFeed = returnView;
+  if (!preserveOrder) l = shuffleArray(l);
   const lim = customList ? l.length : Math.max(1, Math.min(l.length, parseInt(g("cntInput").value) || l.length));
   feed = l.slice(0, lim).map(shuffleQuestionOptions);
   ans = {};
@@ -1566,7 +1830,6 @@ function startQuiz(customList) {
   switchScreen("viewFeed");
 }
 
-/* Вибір відповіді */
 function pickAnswer(id, idx) {
   const it = feed.find(x => x.id === id);
   if (!it || (mode === "learn" && ans[id] !== undefined)) return;
@@ -1596,7 +1859,6 @@ function pickAnswer(id, idx) {
   saveAll();
 }
 
-/* Завершення тесту */
 function finishQuiz() {
   clearInterval(tmr);
   let ok = 0;
@@ -1638,9 +1900,9 @@ function finishQuiz() {
   switchScreen("viewResult");
 }
 
-/* ================= ЛОГІКА 3D ФЛЕШ-КАРТОК ================= */
+/* ================= МОДАЛКА 3D ФЛЕШ-КАРТОК ================= */
 function openFlashcardsModal(label) {
-  fcDeck = getCardsForSubject(curSubject, label);
+  fcDeck = getCardsForSubject(curSubject);
   fcIndex = 0;
   g("fcModalTitle").textContent = `${curSubject.title} • ${label}`;
   renderFlashcard();
@@ -1650,43 +1912,49 @@ function openFlashcardsModal(label) {
 function renderFlashcard() {
   if (!fcDeck.length) return;
   const card = fcDeck[fcIndex];
-  const flipCard = g("flipCard");
-  flipCard.classList.remove("is-flipped");
+  g("flipCard").classList.remove("is-flipped");
   g("fcCounter").textContent = `${fcIndex + 1} / ${fcDeck.length}`;
   g("fcFrontText").innerHTML = card.term || card.q || card.front || "";
   g("fcBackText").innerHTML = formatCardBack(card);
 }
 
-/* Клік по картці — плавний переворот на 180 градусів */
 g("flipScene").addEventListener("click", () => {
   g("flipCard").classList.toggle("is-flipped");
 });
-
 g("closeFcModal").addEventListener("click", () => {
   g("fcModalBackdrop").classList.add("hide");
 });
-
 g("fcModalBackdrop").addEventListener("click", (e) => {
   if (e.target === g("fcModalBackdrop")) g("fcModalBackdrop").classList.add("hide");
 });
-
 g("fcPrevBtn").addEventListener("click", () => {
   fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
   renderFlashcard();
 });
-
 g("fcNextBtn").addEventListener("click", () => {
   fcIndex = (fcIndex + 1) % fcDeck.length;
   renderFlashcard();
 });
-
 g("fcShuffleBtn").addEventListener("click", () => {
   fcDeck = shuffleArray(fcDeck);
   fcIndex = 0;
   renderFlashcard();
 });
 
-/* Профіль та логи */
+/* Профіль */
+function renderThemeCards() {
+  g("themeGrid").innerHTML = THEME_KEYS.map(key => {
+    const item = THEMES[key];
+    return `
+      <button type="button" class="theme-card-opt ${theme === key ? "active" : ""}" data-settheme="${key}">
+        <div class="theme-preview-swatch" style="background-image:${item.swatch}"></div>
+        <div class="theme-card-name">${item.name}</div>
+        <div class="theme-card-desc">${item.desc}</div>
+      </button>
+    `;
+  }).join("");
+}
+
 function loadLogs() {
   if (!LOG_URL) return;
   g("othersList").innerHTML = `<div style="font-size:12.5px;color:var(--muted)">Завантаження...</div>`;
@@ -1699,6 +1967,7 @@ function loadLogs() {
 }
 
 function renderProfile() {
+  renderThemeCards();
   applyTheme(theme);
   g("profSolved").textContent = totalSolved;
   g("profAcc").textContent = totalSolved ? Math.round((totalCorrect / totalSolved) * 100) + "%" : "0%";
@@ -1710,13 +1979,17 @@ function renderProfile() {
 
 /* Глобальний обробник кліків */
 document.addEventListener("click", function (e) {
-  const t = e.target.closest("[data-modfilter], [data-opensubj], [data-openfc], [data-setupquiz], [data-topicpicker], [data-info], [data-pool], [data-mode], [data-setcnt], [data-nav], [data-qid], [data-stardb], [data-starfeed], [data-settheme], button, #logoHome");
+  const t = e.target.closest("[data-modfilter], [data-opensubj], [data-openfc], [data-setupquiz], [data-topicpicker], [data-info], [data-pool], [data-mode], [data-setcnt], [data-nav], [data-qid], [data-stardb], [data-starfeed], [data-settheme], [data-runcol], [data-runcolall], [data-togglecollist], button, #logoHome");
   if (!t) return;
 
   if (t.id === "themeToggle") {
     applyTheme(THEME_KEYS[(THEME_KEYS.indexOf(theme) + 1) % THEME_KEYS.length]);
+    if (!g("viewProfile").classList.contains("hide")) renderThemeCards();
   }
-  if (t.dataset.settheme) applyTheme(t.dataset.settheme);
+  if (t.dataset.settheme) {
+    applyTheme(t.dataset.settheme);
+    renderThemeCards();
+  }
 
   if (t.dataset.modfilter) {
     modFilter = t.dataset.modfilter;
@@ -1730,18 +2003,58 @@ document.addEventListener("click", function (e) {
   if (t.dataset.info) alert(t.dataset.info);
   if (t.dataset.setupquiz) openQuizSetup(t.dataset.setupquiz, t.dataset.topic || null);
 
+  if (t.dataset.togglecollist) {
+    g("collist_" + t.dataset.togglecollist)?.classList.toggle("hide");
+  }
+
+  if (t.dataset.runcol) {
+    const isErr = t.dataset.runcol === "errors";
+    const targetSet = isErr ? err : star;
+    const subjId = t.dataset.colsubj;
+    const groupName = t.dataset.colgroup ? decodeURIComponent(t.dataset.colgroup) : null;
+    const grouped = getGroupedDatabase();
+    const entry = grouped.get(subjId);
+    if (!entry) return;
+
+    let list = groupName
+      ? (entry.groups.find(gr => gr.groupName === groupName)?.items || []).filter(q => targetSet.has(q.id))
+      : entry.allQuestions.filter(q => targetSet.has(q.id));
+
+    mode = "learn";
+    curQuizTitle = `${entry.subject.title} • ${isErr ? "Помилки" : "Обране"}`;
+    startQuiz(list, "viewCollection", false);
+  }
+
+  if (t.dataset.runcolall) {
+    const isErr = t.dataset.runcolall === "errors";
+    const targetSet = isErr ? err : star;
+    const grouped = getGroupedDatabase();
+    const sortedAll = [];
+    SUBJECTS.forEach(s => {
+      const entry = grouped.get(s.id);
+      if (entry) {
+        sortedAll.push(...shuffleArray(entry.allQuestions.filter(q => targetSet.has(q.id))));
+      }
+    });
+    mode = "learn";
+    curQuizTitle = isErr ? "Усі помилки (посортовані)" : "Усе обране (посортоване)";
+    startQuiz(sortedAll, "viewCollection", true);
+  }
+
   if (t.id === "backToHome" || t.id === "afterResHome" || t.id === "logoHome") {
     clearInterval(tmr);
     setNavActive("home");
     renderHome();
     switchScreen("viewHome");
   }
-  if (t.id === "backToSubject") {
-    openSubject(curSubject.id);
-  }
+  if (t.id === "backToSubject") openSubject(curSubject.id);
   if (t.id === "exitFeed") {
     clearInterval(tmr);
-    switchScreen("viewQuizSetup");
+    if (lastViewBeforeFeed === "viewCollection") {
+      openSortedCollection(g("colTitle").textContent === "Помилки" ? "errors" : "starred");
+    } else {
+      switchScreen("viewQuizSetup");
+    }
   }
 
   if (t.dataset.pool) {
@@ -1756,11 +2069,27 @@ document.addEventListener("click", function (e) {
     g("cntInput").value = t.dataset.setcnt === "all" ? curQuizQuestions.length : t.dataset.setcnt;
   }
 
-  if (t.id === "startBtn") startQuiz();
+  if (t.id === "startBtn") startQuiz(null, "viewQuizSetup", false);
   if (t.id === "toggleAllQ") g("modDbBox").classList.toggle("hide");
   if (t.dataset.qid) pickAnswer(t.dataset.qid, Number(t.dataset.oi));
   if (t.id === "finishBtn") finishQuiz();
   if (t.id === "refreshLogs") loadLogs();
+
+  if (t.id === "clearErrBtn") {
+    if (confirm("Очистити список помилок?")) {
+      err.clear();
+      saveAll();
+      alert("Список помилок очищено.");
+    }
+  }
+  if (t.id === "resetStatsBtn") {
+    if (confirm("Скинути статистику пройдених питань та точності?")) {
+      totalSolved = 0;
+      totalCorrect = 0;
+      saveAll();
+      renderProfile();
+    }
+  }
 
   if (t.dataset.stardb) {
     const id = t.dataset.stardb;
@@ -1780,20 +2109,14 @@ document.addEventListener("click", function (e) {
   }
 
   if (t.dataset.nav === "errors") {
+    clearInterval(tmr);
     setNavActive("errors");
-    const l = Object.values(RAW_DB).flat().filter(x => err.has(x.id));
-    if (!l.length) { alert("Помилок поки немає!"); setNavActive("home"); return; }
-    mode = "learn";
-    curQuizTitle = "Робота над помилками";
-    startQuiz(l);
+    openSortedCollection("errors");
   }
   if (t.dataset.nav === "starred") {
+    clearInterval(tmr);
     setNavActive("starred");
-    const l = Object.values(RAW_DB).flat().filter(x => star.has(x.id));
-    if (!l.length) { alert("У вибраному поки порожньо!"); setNavActive("home"); return; }
-    mode = "learn";
-    curQuizTitle = "Обрані питання";
-    startQuiz(l);
+    openSortedCollection("starred");
   }
   if (t.dataset.nav === "home") {
     clearInterval(tmr);
@@ -1809,7 +2132,6 @@ document.addEventListener("click", function (e) {
   }
 });
 
-/* Прихований режим власника для перегляду статистики */
 let profTaps = 0;
 g("viewProfile").querySelector("h1").addEventListener("click", () => {
   profTaps++;
@@ -1822,13 +2144,14 @@ g("viewProfile").querySelector("h1").addEventListener("click", () => {
   }
 });
 
-/* Ініціалізація Telegram WebApp (нік виводиться лише у вкладці Профіль) */
 if (window.Telegram && Telegram.WebApp) {
   Telegram.WebApp.ready();
   Telegram.WebApp.expand();
   const u = Telegram.WebApp.initDataUnsafe?.user;
   if (u && u.first_name) {
-    g("profUser").textContent = `${u.first_name} ${u.last_name || ""}`.trim();
+    const fullName = `${u.first_name} ${u.last_name || ""}`.trim();
+    g("profUser").textContent = fullName;
+    if (u.username) g("profSub").textContent = `@${u.username} • 1 курс`;
   }
 }
 
